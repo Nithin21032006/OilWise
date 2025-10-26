@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OilWise - Awareness Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #4CAF50 0%, #1E88E5 100%);
+        }
+        .awareness-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .awareness-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link.active {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #4CAF50;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .video-card:hover .play-button {
+            transform: scale(1.1);
+        }
+        .play-button {
+            transition: transform 0.3s ease;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #4CAF50 0%, #1E88E5 100%);
+        }
+        .blog-card {
+            transition: all 0.3s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .campaign-badge {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <i class="fas fa-oil-can text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">OilWise</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="tracking.html" class="nav-link">Tracking</a>
+                    <a href="recipes.html" class="nav-link">Recipes</a>
+                    <a href="challenges.html" class="nav-link">Challenges</a>
+                    <a href="awareness.html" class="nav-link active">Awareness</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 text-xs flex items-center justify-center">1</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 font-medium">R</span>
+                        </div>
+                        <span class="text-gray-700">Ravi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Awareness Header -->
+        <div class="mb-8 fade-in">
+            <h1 class="text-3xl font-bold text-gray-800">Awareness Hub</h1>
+            <p class="text-gray-600 mt-2">Learn about the health impacts of oil consumption and join the national movement for healthier India.</p>
+        </div>
+
+        <!-- National Campaign Banner -->
+        <div class="mb-8 fade-in">
+            <div class="bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl p-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white bg-opacity-10 rounded-full -translate-y-32 translate-x-32"></div>
+                <div class="relative z-10">
+                    <div class="flex flex-col md:flex-row items-center justify-between">
+                        <div class="mb-4 md:mb-0">
+                            <span class="bg-white text-green-600 px-3 py-1 rounded-full text-sm font-bold campaign-badge">NATIONAL CAMPAIGN</span>
+                            <h2 class="text-3xl font-bold mt-4 mb-2">Swasth Bharat, Swasth Tel</h2>
+                            <p class="text-white text-opacity-90 text-lg">Join 1 million Indians in reducing edible oil consumption by 10%</p>
+                        </div>
+                        <div class="text-center md:text-right">
+                            <div class="text-4xl font-bold mb-2">850K+</div>
+                            <div class="text-white text-opacity-90">Participants Joined</div>
+                            <button class="mt-4 bg-white text-green-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                                Join Movement
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Impact Statistics -->
+        <div class="mb-12 fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">The Health Impact</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card text-white rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold mb-2">21%</div>
+                    <div class="text-sm opacity-90">Higher heart disease risk with excessive oil</div>
+                </div>
+                <div class="stat-card text-white rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold mb-2">180</div>
+                    <div class="text-sm opacity-90">Calories in just 1 tbsp of oil</div>
+                </div>
+                <div class="stat-card text-white rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold mb-2">40%</div>
+                    <div class="text-sm opacity-90">Indians consume more oil than recommended</div>
+                </div>
+                <div class="stat-card text-white rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold mb-2">₹5,000</div>
+                    <div class="text-sm opacity-90">Annual savings by reducing oil by 10%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Videos -->
+        <div class="mb-12 fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Educational Videos</h2>
+                <a href="#" class="text-green-600 font-medium flex items-center">
+                    View All <i class="fas fa-chevron-right ml-1 text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Video 1 -->
+                <div class="awareness-card bg-white rounded-xl shadow-sm overflow-hidden video-card">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-blue-500 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        <button class="play-button w-16 h-16 bg-white bg-opacity-90 rounded-full flex items-center justify-center relative z-10">
+                            <i class="fas fa-play text-green-600 text-xl ml-1"></i>
+                        </button>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="bg-green-500 text-white px-2 py-1 rounded text-xs font-bold">HEALTH</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-800 text-lg mb-2">The Truth About Cooking Oils</h3>
+                        <p class="text-gray-600 text-sm mb-4">Learn how different oils affect your health and which ones to choose.</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span><i class="far fa-clock mr-1"></i> 8:24 min</span>
+                            <span><i class="far fa-eye mr-1"></i> 45K views</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="awareness-card bg-white rounded-xl shadow-sm overflow-hidden video-card">
+                    <div class="h-48 bg-gradient-to-br from-orange-400 to-red-500 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        <button class="play-button w-16 h-16 bg-white bg-opacity-90 rounded-full flex items-center justify-center relative z-10">
+                            <i class="fas fa-play text-orange-600 text-xl ml-1"></i>
+                        </button>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="bg-red-500 text-white px-2 py-1 rounded text-xs font-bold">COOKING</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-800 text-lg mb-2">Low-Oil Cooking Techniques</h3>
+                        <p class="text-gray-600 text-sm mb-4">Master the art of cooking delicious food with minimal oil.</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span><i class="far fa-clock mr-1"></i> 12:15 min</span>
+                            <span><i class="far fa-eye mr-1"></i> 32K views</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video 3 -->
+                <div class="awareness-card bg-white rounded-xl shadow-sm overflow-hidden video-card">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        <button class="play-button w-16 h-16 bg-white bg-opacity-90 rounded-full flex items-center justify-center relative z-10">
+                            <i class="fas fa-play text-purple-600 text-xl ml-1"></i>
+                        </button>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="bg-purple-500 text-white px-2 py-1 rounded text-xs font-bold">SCIENCE</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-800 text-lg mb-2">Oil & Heart Health</h3>
+                        <p class="text-gray-600 text-sm mb-4">Medical expert explains the connection between oil consumption and cardiovascular health.</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span><i class="far fa-clock mr-1"></i> 15:30 min</span>
+                            <span><i class="far fa-eye mr-1"></i> 28K views</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Articles -->
+        <div class="mb-12 fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Educational Articles</h2>
+                <a href="#" class="text-green-600 font-medium flex items-center">
+                    View All <i class="fas fa-chevron-right ml-1 text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Article 1 -->
+                <div class="blog-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-white text-4xl"></i>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-medium">HEALTH</span>
+                            <span class="text-gray-500 text-sm ml-2">5 min read</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-lg mb-2">Understanding Oil Consumption Guidelines</h3>
+                        <p class="text-gray-600 text-sm mb-4">Learn about the recommended daily oil intake and how to measure it accurately.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="far fa-calendar mr-1"></i>
+                                <span>Jul 15, 2023</span>
+                            </div>
+                            <button class="text-green-600 text-sm font-medium hover:text-green-700">
+                                Read More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 2 -->
+                <div class="blog-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center">
+                        <i class="fas fa-heart text-white text-4xl"></i>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-medium">NUTRITION</span>
+                            <span class="text-gray-500 text-sm ml-2">7 min read</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-lg mb-2">The Hidden Calories in Cooking Oil</h3>
+                        <p class="text-gray-600 text-sm mb-4">Discover why oil is calorie-dense and how it impacts weight management.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="far fa-calendar mr-1"></i>
+                                <span>Jul 10, 2023</span>
+                            </div>
+                            <button class="text-green-600 text-sm font-medium hover:text-green-700">
+                                Read More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 3 -->
+                <div class="blog-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center">
+                        <i class="fas fa-utensils text-white text-4xl"></i>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">COOKING</span>
+                            <span class="text-gray-500 text-sm ml-2">6 min read</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-lg mb-2">Traditional Indian Cooking Made Healthy</h3>
+                        <p class="text-gray-600 text-sm mb-4">How to prepare your favorite Indian dishes with 50% less oil without compromising taste.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="far fa-calendar mr-1"></i>
+                                <span>Jul 5, 2023</span>
+                            </div>
+                            <button class="text-green-600 text-sm font-medium hover:text-green-700">
+                                Read More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Infographics -->
+        <div class="mb-12 fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Visual Guides & Infographics</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Infographic 1 -->
+                <div class="awareness-card bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-chart-pie text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">Oil Consumption in India</h3>
+                            <p class="text-gray-600 text-sm">Comparative analysis across states</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-100 rounded-lg p-4 h-48 flex items-center justify-center">
+                        <div class="text-center text-gray-500">
+                            <i class="fas fa-chart-bar text-3xl mb-2"></i>
+                            <p>Interactive Infographic</p>
+                            <p class="text-sm">Click to explore data visualization</p>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 py-2 border border-green-600 text-green-600 rounded-lg font-medium hover:bg-green-50 transition">
+                        <i class="fas fa-download mr-2"></i> Download Infographic
+                    </button>
+                </div>
+                
+                <!-- Infographic 2 -->
+                <div class="awareness-card bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-heartbeat text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">Health Impact Timeline</h3>
+                            <p class="text-gray-600 text-sm">Benefits of reducing oil consumption</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-100 rounded-lg p-4 h-48 flex items-center justify-center">
+                        <div class="text-center text-gray-500">
+                            <i class="fas fa-chart-line text-3xl mb-2"></i>
+                            <p>Health Benefits Timeline</p>
+                            <p class="text-sm">Visual progression of health improvements</p>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 py-2 border border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-50 transition">
+                        <i class="fas fa-download mr-2"></i> Download Infographic
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Government Initiatives -->
+        <div class="mb-12 fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Government Initiatives</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="awareness-card bg-white rounded-xl shadow-sm p-6 border-l-4 border-green-500">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fas fa-flag text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">National Health Mission</h3>
+                            <p class="text-gray-600 text-sm">Integrated approach to reduce lifestyle diseases</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">The government's comprehensive program focusing on preventive healthcare and promoting healthy eating habits nationwide.</p>
+                    <button class="text-green-600 text-sm font-medium hover:text-green-700 flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                    </button>
+                </div>
+                
+                <div class="awareness-card bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-500">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fas fa-hand-holding-heart text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">Eat Right India</h3>
+                            <p class="text-gray-600 text-sm">FSSAI's flagship initiative</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">A nationwide movement to transform the country's food system to ensure safe, healthy and sustainable food for all Indians.</p>
+                    <button class="text-blue-600 text-sm font-medium hover:text-blue-700 flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Share Awareness -->
+        <div class="fade-in">
+            <div class="bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl p-8 text-white text-center">
+                <h2 class="text-2xl font-bold mb-4">Spread Awareness</h2>
+                <p class="text-white text-opacity-90 mb-6 max-w-2xl mx-auto">
+                    Help us reach more people by sharing educational content about healthy oil consumption with your friends and family.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="bg-white text-green-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition flex items-center">
+                        <i class="fab fa-whatsapp mr-2"></i> Share on WhatsApp
+                    </button>
+                    <button class="bg-white text-green-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition flex items-center">
+                        <i class="fab fa-facebook mr-2"></i> Share on Facebook
+                    </button>
+                    <button class="bg-white text-green-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition flex items-center">
+                        <i class="fab fa-twitter mr-2"></i> Share on Twitter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                            <i class="fas fa-oil-can text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold">OilAware</span>
+                    </div>
+                    <p class="text-gray-400">National campaign for healthy oil consumption and sustainable eating habits.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="dashboard.html" class="hover:text-white transition">Dashboard</a></li>
+                        <li><a href="tracking.html" class="hover:text-white transition">Tracking</a></li>
+                        <li><a href="awareness.html" class="hover:text-white transition">Awareness</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Resources</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Research & Studies</a></li>
+                        <li><a href="#" class="hover:text-white transition">Government Initiatives</a></li>
+                        <li><a href="#" class="hover:text-white transition">Educational Materials</a></li>
+                        <li><a href="#" class="hover:text-white transition">Download Materials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i> support@oliaware.gov.in</li>
+                        <li><i class="fas fa-phone mr-2"></i> 1800-123-4567</li>
+                        <li class="flex space-x-4 mt-4">
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 OilAware - National Healthy Oil Consumption Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'awareness.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+        
+        // Video play functionality
+        document.querySelectorAll('.play-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const videoTitle = this.closest('.video-card').querySelector('h3').textContent;
+                alert(`Playing video: ${videoTitle}\n\nIn a real application, this would open a video player or play the video inline.`);
+            });
+        });
+        
+        // Read More functionality
+        document.querySelectorAll('button:contains("Read More")').forEach(button => {
+            button.addEventListener('click', function() {
+                const articleTitle = this.closest('.blog-card').querySelector('h3').textContent;
+                alert(`Opening article: ${articleTitle}\n\nIn a real application, this would navigate to the full article page.`);
+            });
+        });
+        
+        // Download infographic
+        document.querySelectorAll('button:contains("Download Infographic")').forEach(button => {
+            button.addEventListener('click', function() {
+                const infographicTitle = this.closest('.awareness-card').querySelector('h3').textContent;
+                alert(`Downloading: ${infographicTitle}\n\nIn a real application, this would download the infographic PDF.`);
+            });
+        });
+        
+        // Share buttons
+        document.querySelectorAll('button:contains("Share on")').forEach(button => {
+            button.addEventListener('click', function() {
+                const platform = this.textContent.replace('Share on ', '');
+                alert(`Sharing awareness content on ${platform}\n\nIn a real application, this would open the share dialog for ${platform}.`);
+            });
+        });
+        
+        // Join Movement button
+        document.querySelector('button:contains("Join Movement")').addEventListener('click', function() {
+            alert('Joining the National "Swasth Bharat, Swasth Tel" Campaign!\n\nYou are now part of the movement to create a healthier India. Thank you for your commitment!');
+        });
+        
+        // Learn More buttons for government initiatives
+        document.querySelectorAll('button:contains("Learn More")').forEach(button => {
+            button.addEventListener('click', function() {
+                const initiative = this.closest('.awareness-card').querySelector('h3').textContent;
+                alert(`Learning more about: ${initiative}\n\nIn a real application, this would open detailed information about the government initiative.`);
+            });
+        });
+        
+        // Simulate notification
+        setTimeout(() => {
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-green-600 text-white p-4 rounded-lg shadow-lg max-w-sm fade-in';
+            notification.innerHTML = `
+                <div class="flex items-start">
+                    <i class="fas fa-graduation-cap mr-2 mt-1"></i>
+                    <div>
+                        <p class="font-medium">New Content Available!</p>
+                        <p class="text-sm">"Oil & Diabetes" article just published</p>
+                    </div>
+                    <button class="ml-4 text-white hover:text-gray-200" onclick="this.parentElement.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }, 3000);
+    </script>
+</body>
+</html>

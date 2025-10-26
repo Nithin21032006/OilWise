@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OilWise - Tracking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #4CAF50 0%, #1E88E5 100%);
+        }
+        .tracking-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .tracking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link.active {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #4CAF50;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .oil-log-entry {
+            transition: all 0.3s ease;
+        }
+        .oil-log-entry:hover {
+            background-color: #f8fff8;
+            border-left: 4px solid #4CAF50;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <i class="fas fa-oil-can text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">OilWise</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="tracking.html" class="nav-link active">Tracking</a>
+                    <a href="recipes.html" class="nav-link">Recipes</a>
+                    <a href="challenges.html" class="nav-link">Challenges</a>
+                    <a href="awareness.html" class="nav-link">Awareness</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 text-xs flex items-center justify-center">2</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 font-medium">R</span>
+                        </div>
+                        <span class="text-gray-700">Ravi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Tracking Header -->
+        <div class="mb-8 fade-in">
+            <h1 class="text-3xl font-bold text-gray-800">Oil Consumption Tracking</h1>
+            <p class="text-gray-600 mt-2">Monitor your oil usage, set goals, and track your health progress.</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8 fade-in">
+            <div class="tracking-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Today's Usage</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">50ml</h3>
+                        <p class="text-green-500 text-sm mt-1"><i class="fas fa-arrow-down"></i> 15% less than yesterday</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-oil-can text-green-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tracking-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Weekly Average</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">350ml</h3>
+                        <p class="text-green-500 text-sm mt-1">12% less than last week</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-chart-line text-blue-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tracking-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Monthly Goal</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">78%</h3>
+                        <p class="text-green-500 text-sm mt-1">On track to achieve</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-bullseye text-purple-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tracking-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Calories Saved</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">1,250</h3>
+                        <p class="text-green-500 text-sm mt-1">Equivalent to 3km run</p>
+                    </div>
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-fire text-orange-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Tracking Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Oil Logging Form -->
+                <div class="tracking-card bg-white rounded-xl shadow-sm p-6 fade-in">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">Log Oil Consumption</h2>
+                    <form id="oilLogForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Date</label>
+                                <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" value="2023-07-20" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Meal Type</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                                    <option value="">Select Meal</option>
+                                    <option value="breakfast">Breakfast</option>
+                                    <option value="lunch" selected>Lunch</option>
+                                    <option value="dinner">Dinner</option>
+                                    <option value="snack">Snack</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Oil Amount</label>
+                                <div class="flex items-center">
+                                    <input type="number" id="oilAmount" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="0" min="0" step="5" value="50" required>
+                                    <div class="ml-4 flex space-x-2">
+                                        <button type="button" class="unit-btn bg-green-100 text-green-700 px-3 py-1 rounded-lg font-medium" data-unit="ml">ml</button>
+                                        <button type="button" class="unit-btn bg-gray-100 text-gray-700 px-3 py-1 rounded-lg font-medium" data-unit="tbsp">tbsp</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Oil Type</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                                    <option value="">Select Oil Type</option>
+                                    <option value="sunflower">Sunflower Oil</option>
+                                    <option value="mustard" selected>Mustard Oil</option>
+                                    <option value="groundnut">Groundnut Oil</option>
+                                    <option value="olive">Olive Oil</option>
+                                    <option value="coconut">Coconut Oil</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group mt-6">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Food Items (Optional)</label>
+                            <textarea class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" rows="2" placeholder="List the food items cooked with oil...">Vegetable curry, dal fry</textarea>
+                        </div>
+                        <div class="form-group mt-6">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Cooking Method</label>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="cookingMethod" class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300" value="frying" checked>
+                                    <span class="ml-2 text-gray-700">Frying</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="cookingMethod" class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300" value="sautéing">
+                                    <span class="ml-2 text-gray-700">Sautéing</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="cookingMethod" class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300" value="tempering">
+                                    <span class="ml-2 text-gray-700">Tempering</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="cookingMethod" class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300" value="other">
+                                    <span class="ml-2 text-gray-700">Other</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-info-circle text-blue-500 mr-2"></i>
+                                <p class="text-blue-700 text-sm">50ml of oil contains approximately 450 calories</p>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full mt-6 py-3 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition duration-200 flex items-center justify-center">
+                            <i class="fas fa-save mr-2"></i> Save Entry
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Consumption Charts -->
+                <div class="tracking-card bg-white rounded-xl shadow-sm p-6 fade-in">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold text-gray-800">Consumption Analytics</h2>
+                        <div class="flex space-x-2">
+                            <button class="period-btn px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium" data-period="week">Weekly</button>
+                            <button class="period-btn px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium" data-period="month">Monthly</button>
+                            <button class="period-btn px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium" data-period="year">Yearly</button>
+                        </div>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="consumptionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Oil Usage History -->
+                <div class="tracking-card bg-white rounded-xl shadow-sm p-6 fade-in">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">Recent Oil Usage</h2>
+                    <div class="space-y-4">
+                        <div class="oil-log-entry flex justify-between items-center p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-utensils text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Lunch</p>
+                                    <p class="text-sm text-gray-500">Today, 1:30 PM • Mustard Oil</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">50ml</p>
+                                <p class="text-sm text-gray-500">Frying</p>
+                            </div>
+                        </div>
+                        
+                        <div class="oil-log-entry flex justify-between items-center p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-coffee text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Breakfast</p>
+                                    <p class="text-sm text-gray-500">Today, 8:15 AM • Sunflower Oil</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">20ml</p>
+                                <p class="text-sm text-gray-500">Sautéing</p>
+                            </div>
+                        </div>
+                        
+                        <div class="oil-log-entry flex justify-between items-center p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-moon text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Dinner</p>
+                                    <p class="text-sm text-gray-500">Yesterday, 7:45 PM • Groundnut Oil</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">60ml</p>
+                                <p class="text-sm text-gray-500">Frying</p>
+                            </div>
+                        </div>
+                        
+                        <div class="oil-log-entry flex justify-between items-center p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-utensils text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Lunch</p>
+                                    <p class="text-sm text-gray-500">Yesterday, 1:00 PM • Mustard Oil</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">55ml</p>
+                                <p class="text-sm text-gray-500">Tempering</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 py-2 border border-green-600 text-green-600 rounded-lg font-medium hover:bg-green-50 transition duration-200">
+                        View All Entries
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Weekly Goal Progress -->
+                <div class="tracking-card bg-white rounded-xl shadow-sm p-6 fade-in">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Weekly Goal Progress</h2>
+                    <div class="flex justify-center mb-4">
+                        <div class="relative w-40 h-40">
+                            <svg class="w-full h-full" viewBox="0 0 100 100">
+                                <!-- Background circle -->
+                                <circle cx="50" cy="50" r="45" stroke="#e5e7eb" stroke-width="8" fill="none" />
+                                <!-- Progress circle -->
+                                <circle cx="50" cy="50" r="45" stroke="#4CAF50" stroke-width="8" fill="none" 
+                                        stroke-dasharray="283" stroke-dashoffset="85" 
+                                        stroke-linecap="round" class="progress-ring" />
+                                <!-- Text -->
+                                <text x="50" y="50" text-anchor="middle" dy="7" font-size="20" font-weight="bold">70%</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-600">You've used 350ml of 500ml weekly goal</p>
+                    <div class="mt-4 bg-gray-100 rounded-lg p-4">
+                        <div class="flex justify-between text-sm text-gray-700 mb-1">
+                            <span>Weekly Goal</span>
+                            <span>500ml</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-700">
+                            <span>Used This Week</span>
+                            <span class="font-medium">350ml</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-700 mt-1">
+                            <span>Remaining</span>
+                            <span class="font-medium text-green-600">150ml</span>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition duration-200">
+                        Adjust Goal
+                    </button>
+                </div>
+                
+                <!-- Health Metrics -->
+                <div class="tracking-card bg-white rounded-xl shadow-sm p-6 fade-in">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Health Metrics</h2>
+                    <div class="space-y-4">
+                        <div class="form-group">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Weight (kg)</label>
+                            <input type="number" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Enter weight" value="75">
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Waist Circumference (cm)</label>
+                            <input type="number" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Enter measurement" value="86">
+                        </div>
+                        <div class="form-group">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">BMI</label>
+                            <input type="number" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" value="24.2" readonly>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-4 mt-2">
+                            <div class="flex items-center">
+                                <i class="fas fa-info-circle text-blue-500 mr-2"></i>
+                                <p class="text-blue-700 text-sm">Your BMI is in the healthy range (18.5 - 24.9)</p>
+                            </div>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition duration-200">
+                            Update Health Data
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Oil Type Analysis -->
+                <div class="tracking-card bg-white rounded-xl shadow-sm p-6 fade-in">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Oil Type Analysis</h2>
+                    <div class="h-64 mb-4">
+                        <canvas id="oilTypeChart"></canvas>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-heart text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Mustard Oil</p>
+                                    <p class="text-sm text-gray-600">45% of your usage</p>
+                                </div>
+                            </div>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Recommended</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-exclamation-triangle text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Sunflower Oil</p>
+                                    <p class="text-sm text-gray-600">25% of your usage</p>
+                                </div>
+                            </div>
+                            <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">Moderate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Advanced Analytics -->
+        <div class="mt-12 fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Advanced Analytics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="tracking-card bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Cooking Method Analysis</h3>
+                    <div class="h-64">
+                        <canvas id="cookingMethodChart"></canvas>
+                    </div>
+                </div>
+                <div class="tracking-card bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Meal-wise Consumption</h3>
+                    <div class="h-64">
+                        <canvas id="mealTypeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Progress -->
+        <div class="mt-12 fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Health Progress Over Time</h2>
+            <div class="tracking-card bg-white rounded-xl shadow-sm p-6">
+                <div class="h-80">
+                    <canvas id="healthProgressChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                            <i class="fas fa-oil-can text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold">OilAware</span>
+                    </div>
+                    <p class="text-gray-400">National campaign for healthy oil consumption and sustainable eating habits.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="dashboard.html" class="hover:text-white transition">Dashboard</a></li>
+                        <li><a href="tracking.html" class="hover:text-white transition">Tracking</a></li>
+                        <li><a href="#" class="hover:text-white transition">Recipes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Resources</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Research & Studies</a></li>
+                        <li><a href="#" class="hover:text-white transition">Government Initiatives</a></li>
+                        <li><a href="#" class="hover:text-white transition">Farmer Support</a></li>
+                        <li><a href="#" class="hover:text-white transition">Download Materials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i> support@oliaware.gov.in</li>
+                        <li><i class="fas fa-phone mr-2"></i> 1800-123-4567</li>
+                        <li class="flex space-x-4 mt-4">
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 OilAware - National Healthy Oil Consumption Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize consumption chart
+        const consumptionCtx = document.getElementById('consumptionChart').getContext('2d');
+        const consumptionChart = new Chart(consumptionCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Oil Consumption (ml)',
+                    data: [80, 70, 65, 60, 55, 50, 50],
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Weekly Goal',
+                    data: [70, 70, 70, 70, 70, 70, 70],
+                    borderColor: '#FF9933',
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    fill: false,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    labels: {
+                        usePointStyle: true,
+                    }
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        drawBorder: false
+                    },
+                    ticks: {
+                        callback: function(value) {
+                            return value + 'ml';
+                        }
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+    // Initialize oil type chart
+    const oilTypeCtx = document.getElementById('oilTypeChart').getContext('2d');
+    const oilTypeChart = new Chart(oilTypeCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Mustard Oil', 'Sunflower Oil', 'Groundnut Oil', 'Olive Oil', 'Other'],
+            datasets: [{
+                data: [45, 25, 20, 8, 2],
+                backgroundColor: [
+                    '#4CAF50',
+                    '#FFC107',
+                    '#FF9800',
+                    '#2196F3',
+                    '#9E9E9E'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Initialize cooking method chart
+    const cookingMethodCtx = document.getElementById('cookingMethodChart').getContext('2d');
+    const cookingMethodChart = new Chart(cookingMethodCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Frying', 'Sautéing', 'Tempering', 'Other'],
+            datasets: [{
+                label: 'Oil Used (ml)',
+                data: [180, 95, 60, 15],
+                backgroundColor: '#4CAF50',
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        drawBorder: false
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+    // Initialize meal type chart
+    const mealTypeCtx = document.getElementById('mealTypeChart').getContext('2d');
+    const mealTypeChart = new Chart(mealTypeCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
+            datasets: [{
+                data: [15, 45, 35, 5],
+                backgroundColor: [
+                    '#4CAF50',
+                    '#2196F3',
+                    '#FF9800',
+                    '#9C27B0'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Initialize health progress chart
+    const healthProgressCtx = document.getElementById('healthProgressChart').getContext('2d');
+    const healthProgressChart = new Chart(healthProgressCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+                label: 'Oil Consumption (ml/week)',
+                data: [650, 580, 520, 480, 420, 380, 350],
+                borderColor: '#4CAF50',
+                backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                yAxisID: 'y'
+            }, {
+                label: 'Weight (kg)',
+                data: [78, 77, 76.5, 76, 75.5, 75.2, 75],
+                borderColor: '#2196F3',
+                backgroundColor: 'rgba(33, 150, 243, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                yAxisID: 'y1'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            scales: {
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: {
+                        display: true,
+                        text: 'Oil Consumption (ml)'
+                    }
+                },
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: {
+                        display: true,
+                        text: 'Weight (kg)'
+                    },
+                    grid: {
+                        drawOnChartArea: false,
+                    },
+                }
+            }
+        }
+    });
+    
+    // Navigation active state
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPage = window.location.pathname.split('/').pop() || 'tracking.html';
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    });
+    
+    // Unit selection
+    document.querySelectorAll('.unit-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.unit-btn').forEach(b => {
+                b.classList.remove('bg-green-100', 'text-green-700');
+                b.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            this.classList.remove('

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OilWise - Challenges</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #4CAF50 0%, #1E88E5 100%);
+        }
+        .challenge-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link.active {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #4CAF50;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .badge-earned {
+            animation: bounce 0.6s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 20%, 60%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            80% { transform: translateY(-5px); }
+        }
+        .floating-trophy {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .streak-fire {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <i class="fas fa-oil-can text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">OilWise</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="tracking.html" class="nav-link">Tracking</a>
+                    <a href="recipes.html" class="nav-link">Recipes</a>
+                    <a href="challenges.html" class="nav-link active">Challenges</a>
+                    <a href="awareness.html" class="nav-link">Awareness</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 text-xs flex items-center justify-center">2</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 font-medium">R</span>
+                        </div>
+                        <span class="text-gray-700">Ravi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Challenges Header -->
+        <div class="mb-8 fade-in">
+            <h1 class="text-3xl font-bold text-gray-800">Community Challenges</h1>
+            <p class="text-gray-600 mt-2">Join challenges, earn rewards, and compete with others in reducing oil consumption.</p>
+        </div>
+
+        <!-- User Stats & Progress -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8 fade-in">
+            <div class="challenge-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Current Points</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">850</h3>
+                        <p class="text-green-500 text-sm mt-1">+50 this week</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-star text-green-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="challenge-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Active Challenges</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">3</h3>
+                        <p class="text-green-500 text-sm mt-1">2 completed this month</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-trophy text-blue-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="challenge-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Current Streak</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">12 days</h3>
+                        <p class="text-green-500 text-sm mt-1 streak-fire">🔥 Keep going!</p>
+                    </div>
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-fire text-orange-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="challenge-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Community Rank</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">#42</h3>
+                        <p class="text-green-500 text-sm mt-1">Top 10% in Karnataka</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-users text-purple-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Challenges -->
+        <div class="mb-12 fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Active Challenges</h2>
+                <div class="flex space-x-2">
+                    <button class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">All</button>
+                    <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">Weekly</button>
+                    <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">Monthly</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Challenge 1 -->
+                <div class="challenge-card bg-white rounded-xl shadow-sm overflow-hidden border-2 border-green-200">
+                    <div class="bg-gradient-to-r from-green-400 to-blue-500 p-6 text-white relative">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white text-green-600 px-2 py-1 rounded-full text-xs font-bold">ACTIVE</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">7-Day Oil-Free Challenge</h3>
+                        <p class="text-white text-opacity-90 text-sm">Cook without any oil for 7 consecutive days</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-green-600 text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-600">245 participants</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-lg font-bold text-green-600">+200</span>
+                                <span class="text-xs text-gray-500 block">points</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Progress: 2/7 days</span>
+                                <span>28%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 28%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-1"></i>
+                                <span>5 days left</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-trophy mr-1"></i>
+                                <span>Gold Badge</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full py-3 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition flex items-center justify-center">
+                            <i class="fas fa-play-circle mr-2"></i> Continue Challenge
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Challenge 2 -->
+                <div class="challenge-card bg-white rounded-xl shadow-sm overflow-hidden border-2 border-blue-200">
+                    <div class="bg-gradient-to-r from-blue-400 to-purple-500 p-6 text-white relative">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white text-blue-600 px-2 py-1 rounded-full text-xs font-bold">NEW</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Local Oil Month</h3>
+                        <p class="text-white text-opacity-90 text-sm">Use only locally produced oils for 30 days</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-blue-600 text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-600">189 participants</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-lg font-bold text-blue-600">+500</span>
+                                <span class="text-xs text-gray-500 block">points</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Starts in: 3 days</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar mr-1"></i>
+                                <span>30 days</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-award mr-1"></i>
+                                <span>Special Badge</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition flex items-center justify-center">
+                            <i class="fas fa-user-plus mr-2"></i> Join Challenge
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Challenge 3 -->
+                <div class="challenge-card bg-white rounded-xl shadow-sm overflow-hidden border-2 border-orange-200">
+                    <div class="bg-gradient-to-r from-orange-400 to-red-500 p-6 text-white relative">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white text-orange-600 px-2 py-1 rounded-full text-xs font-bold">TRENDING</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Weekly Oil Reduction</h3>
+                        <p class="text-white text-opacity-90 text-sm">Reduce oil consumption by 15% this week</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-orange-600 text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-600">512 participants</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-lg font-bold text-orange-600">+150</span>
+                                <span class="text-xs text-gray-500 block">points</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Progress: 12% reduction</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-orange-600 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-1"></i>
+                                <span>2 days left</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-medal mr-1"></i>
+                                <span>Silver Badge</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full py-3 bg-orange-600 text-white rounded-lg font-medium hover:bg-orange-700 transition flex items-center justify-center">
+                            <i class="fas fa-chart-line mr-2"></i> Track Progress
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming Challenges -->
+        <div class="mb-12 fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Upcoming Challenges</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Upcoming Challenge 1 -->
+                <div class="challenge-card bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full font-medium">COMING SOON</span>
+                            <h3 class="text-lg font-bold text-gray-800 mt-2">Family Challenge Week</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-lg font-bold text-purple-600">+300</span>
+                            <span class="text-xs text-gray-500 block">points</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Get your whole family to reduce oil consumption together</p>
+                    <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                        <span><i class="fas fa-calendar mr-1"></i> Starts Aug 1</span>
+                        <span><i class="fas fa-clock mr-1"></i> 7 days</span>
+                    </div>
+                    <button class="w-full py-2 border border-purple-600 text-purple-600 rounded-lg font-medium hover:bg-purple-50 transition">
+                        Set Reminder
+                    </button>
+                </div>
+                
+                <!-- Upcoming Challenge 2 -->
+                <div class="challenge-card bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded-full font-medium">COMING SOON</span>
+                            <h3 class="text-lg font-bold text-gray-800 mt-2">Festival Special</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-lg font-bold text-indigo-600">+400</span>
+                            <span class="text-xs text-gray-500 block">points</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Healthy festival cooking with minimal oil</p>
+                    <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                        <span><i class="fas fa-calendar mr-1"></i> Starts Aug 15</span>
+                        <span><i class="fas fa-clock mr-1"></i> 10 days</span>
+                    </div>
+                    <button class="w-full py-2 border border-indigo-600 text-indigo-600 rounded-lg font-medium hover:bg-indigo-50 transition">
+                        Set Reminder
+                    </button>
+                </div>
+                
+                <!-- Upcoming Challenge 3 -->
+                <div class="challenge-card bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full font-medium">COMING SOON</span>
+                            <h3 class="text-lg font-bold text-gray-800 mt-2">Restaurant Week</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-lg font-bold text-pink-600">+250</span>
+                            <span class="text-xs text-gray-500 block">points</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Choose low-oil options when eating out</p>
+                    <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                        <span><i class="fas fa-calendar mr-1"></i> Starts Sep 1</span>
+                        <span><i class="fas fa-clock mr-1"></i> 7 days</span>
+                    </div>
+                    <button class="w-full py-2 border border-pink-600 text-pink-600 rounded-lg font-medium hover:bg-pink-50 transition">
+                        Set Reminder
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rewards & Badges -->
+        <div class="mb-12 fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Your Rewards & Badges</h2>
+                <a href="#" class="text-green-600 font-medium flex items-center">
+                    View All <i class="fas fa-chevron-right ml-1 text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <!-- Badge 1 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2 relative">
+                            <i class="fas fa-leaf text-green-600 text-xl"></i>
+                            <div class="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <p class="text-sm font-medium text-gray-800">Green Starter</p>
+                        <p class="text-xs text-gray-500">First challenge</p>
+                    </div>
+                    
+                    <!-- Badge 2 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2 relative">
+                            <i class="fas fa-fire text-blue-600 text-xl"></i>
+                            <div class="absolute -top-1 -right-1 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <p class="text-sm font-medium text-gray-800">7-Day Streak</p>
+                        <p class="text-xs text-gray-500">Consistent logging</p>
+                    </div>
+                    
+                    <!-- Badge 3 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2 relative">
+                            <i class="fas fa-users text-purple-600 text-xl"></i>
+                            <div class="absolute -top-1 -right-1 w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <p class="text-sm font-medium text-gray-800">Social Butterfly</p>
+                        <p class="text-xs text-gray-500">Invited 5 friends</p>
+                    </div>
+                    
+                    <!-- Badge 4 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-trophy text-yellow-600 text-xl"></i>
+                        </div>
+                        <p class="text-sm font-medium text-gray-800">Oil Free Master</p>
+                        <p class="text-xs text-gray-500">Complete 30 oil-free days</p>
+                    </div>
+                    
+                    <!-- Badge 5 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-heart text-red-600 text-xl"></i>
+                        </div>
+                        <p class="text-sm font-medium text-gray-800">Heart Hero</p>
+                        <p class="text-xs text-gray-500">Reduce oil by 20%</p>
+                    </div>
+                    
+                    <!-- Badge 6 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-star text-indigo-600 text-xl"></i>
+                        </div>
+                        <p class="text-sm font-medium text-gray-800">Recipe Explorer</p>
+                        <p class="text-xs text-gray-500">Try 10 low-oil recipes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="mb-12 fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Community Leaderboard</h2>
+                <div class="flex space-x-2">
+                    <button class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">This Week</button>
+                    <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">All Time</button>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-3 text-gray-500 font-medium">Rank</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">User</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">Location</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">Points</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">Challenges</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">Badges</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4">
+                                    <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                                        <span class="text-yellow-800 font-bold">1</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 font-medium">Priya S.</td>
+                                <td class="py-4 text-gray-600">Bengaluru, KA</td>
+                                <td class="py-4 font-bold text-gray-800">1,250</td>
+                                <td class="py-4 text-green-600 font-medium">8 completed</td>
+                                <td class="py-4">
+                                    <div class="flex space-x-1">
+                                        <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">🥇</span>
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">💪</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4">
+                                    <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                        <span class="text-gray-800 font-bold">2</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 font-medium">Ankit R.</td>
+                                <td class="py-4 text-gray-600">Mysuru, KA</td>
+                                <td class="py-4 font-bold text-gray-800">1,180</td>
+                                <td class="py-4 text-green-600 font-medium">7 completed</td>
+                                <td class="py-4">
+                                    <div class="flex space-x-1">
+                                        <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full">🥈</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 bg-green-50 hover:bg-green-100">
+                                <td class="py-4">
+                                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-green-800 font-bold">42</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 font-medium">You (Ravi)</td>
+                                <td class="py-4 text-gray-600">Mysuru, KA</td>
+                                <td class="py-4 font-bold text-gray-800">850</td>
+                                <td class="py-4 text-green-600 font-medium">5 completed</td>
+                                <td class="py-4">
+                                    <div class="flex space-x-1">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">🌱</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">📉</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4">
+                                    <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                        <span class="text-gray-800 font-bold">83</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 font-medium">Sanjay M.</td>
+                                <td class="py-4 text-gray-600">Hubballi, KA</td>
+                                <td class="py-4 font-bold text-gray-800">720</td>
+                                <td class="py-4 text-green-600 font-medium">4 completed</td>
+                                <td class="py-4">
+                                    <div class="flex space-x-1">
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">🌱</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Challenge -->
+        <div class="fade-in">
+            <div class="bg-gradient-to-r from-green-500 to-blue-600 rounded-xl p-8 text-white text-center">
+                <div class="floating-trophy inline-block text-4xl mb-4">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Create Your Own Challenge</h2>
+                <p class="opacity-90 mb-6">Start a custom challenge and invite friends to join you</p>
+                <button class="bg-white text-green-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition flex items-center mx-auto">
+                    <i class="fas fa-plus-circle mr-2"></i> Create Challenge
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                            <i class="fas fa-oil-can text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold">OilAware</span>
+                    </div>
+                    <p class="text-gray-400">National campaign for healthy oil consumption and sustainable eating habits.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="dashboard.html" class="hover:text-white transition">Dashboard</a></li>
+                        <li><a href="tracking.html" class="hover:text-white transition">Tracking</a></li>
+                        <li><a href="recipes.html" class="hover:text-white transition">Recipes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Resources</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Research & Studies</a></li>
+                        <li><a href="#" class="hover:text-white transition">Government Initiatives</a></li>
+                        <li><a href="#" class="hover:text-white transition">Farmer Support</a></li>
+                        <li><a href="#" class="hover:text-white transition">Download Materials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i> support@oliaware.gov.in</li>
+                        <li><i class="fas fa-phone mr-2"></i> 1800-123-4567</li>
+                        <li class="flex space-x-4 mt-4">
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 OilAware - National Healthy Oil Consumption Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'challenges.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+        
+        // Challenge button functionality
+        document.querySelectorAll('button:contains("Continue Challenge")').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const challengeName = this.closest('.challenge-card').querySelector('h3').textContent;
+                alert(`Continuing challenge: ${challengeName}\n\nRedirecting to challenge tracking page...`);
+            });
+        });
+        
+        document.querySelectorAll('button:contains("Join Challenge")').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const challengeName = this.closest('.challenge-card').querySelector('h3').textContent;
+                alert(`Successfully joined: ${ch

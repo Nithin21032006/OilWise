@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OilWise - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #4CAF50 0%, #1E88E5 100%);
+        }
+        .dashboard-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link.active {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #4CAF50;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .recipe-card {
+            transition: all 0.3s ease;
+        }
+        .recipe-card:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <i class="fas fa-oil-can text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">OilWise</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                    <a href="tracking.html" class="nav-link">Tracking</a>
+                    <a href="recipes.html" class="nav-link">Recipes</a>
+                    <a href="challenges.html" class="nav-link">Challenges</a>
+                    <a href="awareness.html" class="nav-link">Awareness</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 text-xs flex items-center justify-center">3</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 font-medium">R</span>
+                        </div>
+                        <span class="text-gray-700">Ravi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Dashboard Header -->
+        <div class="mb-8 fade-in">
+            <h1 class="text-3xl font-bold text-gray-800">Welcome back, Ravi!</h1>
+            <p class="text-gray-600 mt-2">You're making great progress on your oil reduction journey.</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 fade-in">
+            <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Weekly Oil Usage</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">350ml</h3>
+                        <p class="text-green-500 text-sm mt-1"><i class="fas fa-arrow-down"></i> 12% less than last week</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-oil-can text-green-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Calories Saved</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">1,250</h3>
+                        <p class="text-green-500 text-sm mt-1">Equivalent to 3km run</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-fire text-blue-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Current Challenge</p>
+                        <h3 class="text-xl font-bold text-gray-800 mt-1">Oil-Free Week</h3>
+                        <p class="text-green-500 text-sm mt-1">2 days completed</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-trophy text-purple-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Community Rank</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">#42</h3>
+                        <p class="text-green-500 text-sm mt-1">Top 10% in Karnataka</p>
+                    </div>
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-users text-orange-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Oil Consumption Chart -->
+                <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold text-gray-800">Oil Consumption Trend</h2>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Weekly</button>
+                            <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">Monthly</button>
+                        </div>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="oilChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Health Impact -->
+                <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">Health Impact</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-heart text-green-600"></i>
+                                </div>
+                                <h3 class="font-bold text-gray-800">Heart Health</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">Your reduced oil consumption has decreased heart disease risk by 8%.</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-weight text-blue-600"></i>
+                                </div>
+                                <h3 class="font-bold text-gray-800">Weight Management</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">You've avoided 3,500 calories this month through oil reduction.</p>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-brain text-purple-600"></i>
+                                </div>
+                                <h3 class="font-bold text-gray-800">Cholesterol Levels</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">Your LDL cholesterol has likely decreased by 5-7% with reduced oil intake.</p>
+                        </div>
+                        <div class="bg-orange-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-rupee-sign text-orange-600"></i>
+                                </div>
+                                <h3 class="font-bold text-gray-800">Cost Savings</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">You've saved approximately ₹280 this month on cooking oil.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Weekly Goal Progress -->
+                <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Weekly Goal Progress</h2>
+                    <div class="flex justify-center mb-4">
+                        <div class="relative w-40 h-40">
+                            <svg class="w-full h-full" viewBox="0 0 100 100">
+                                <!-- Background circle -->
+                                <circle cx="50" cy="50" r="45" stroke="#e5e7eb" stroke-width="8" fill="none" />
+                                <!-- Progress circle -->
+                                <circle cx="50" cy="50" r="45" stroke="#4CAF50" stroke-width="8" fill="none" 
+                                        stroke-dasharray="283" stroke-dashoffset="85" 
+                                        stroke-linecap="round" class="progress-ring" />
+                                <!-- Text -->
+                                <text x="50" y="50" text-anchor="middle" dy="7" font-size="20" font-weight="bold">70%</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-600">You've used 350ml of 500ml weekly goal</p>
+                    <button class="w-full mt-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition duration-200">
+                        Log Today's Usage
+                    </button>
+                </div>
+                
+                <!-- AI Health Tips -->
+                <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">AI Health Tips</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mt-1 mr-3 flex-shrink-0">
+                                <i class="fas fa-lightbulb text-green-600 text-sm"></i>
+                            </div>
+                            <p class="text-gray-600">Try steaming vegetables instead of sautéing to reduce oil usage by 80%.</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mt-1 mr-3 flex-shrink-0">
+                                <i class="fas fa-lightbulb text-green-600 text-sm"></i>
+                            </div>
+                            <p class="text-gray-600">Use non-stick cookware to minimize oil needed for cooking.</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mt-1 mr-3 flex-shrink-0">
+                                <i class="fas fa-lightbulb text-green-600 text-sm"></i>
+                            </div>
+                            <p class="text-gray-600">Consider mustard oil for high-temperature cooking as it has a higher smoke point.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Active Challenges -->
+                <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Active Challenges</h2>
+                    <div class="space-y-4">
+                        <div class="border border-green-200 rounded-lg p-4 bg-green-50">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-gray-800">Oil-Free Week</h3>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Active</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Cook without oil for 7 days</p>
+                            <div class="flex justify-between text-sm text-gray-500">
+                                <span>2/7 days completed</span>
+                                <span>120 participants</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 28%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-gray-800">Local Oil Challenge</h3>
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">New</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Use only locally produced oils for a month</p>
+                            <div class="flex justify-between text-sm text-gray-500">
+                                <span>Starts in 3 days</span>
+                                <span>85 registered</span>
+                            </div>
+                            <button class="w-full mt-3 py-2 border border-green-600 text-green-600 rounded-lg font-medium hover:bg-green-50 transition duration-200">
+                                Join Challenge
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recipe Recommendations -->
+        <div class="mt-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Recommended Low-Oil Recipes</h2>
+                <a href="#" class="text-green-600 font-medium flex items-center">
+                    View All <i class="fas fa-chevron-right ml-1 text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="recipe-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center relative">
+                        <i class="fas fa-utensils text-white text-4xl"></i>
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            Zero Oil
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-gray-800 text-lg">Steamed Dhokla</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Gujarati</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">A traditional Gujarati snack made from fermented rice and chickpea batter.</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i> 25 mins</span>
+                            <span><i class="fas fa-user-friends mr-1"></i> Serves 4</span>
+                            <span><i class="fas fa-star mr-1 text-yellow-400"></i> 4.7</span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition">
+                            View Recipe
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="recipe-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center relative">
+                        <i class="fas fa-utensils text-white text-4xl"></i>
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            60% Less Oil
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-gray-800 text-lg">Low-Oil Masala Dosa</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">South Indian</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Crispy fermented crepe with spiced potato filling, using minimal oil.</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i> 40 mins</span>
+                            <span><i class="fas fa-user-friends mr-1"></i> Serves 3</span>
+                            <span><i class="fas fa-star mr-1 text-yellow-400"></i> 4.5</span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition">
+                            View Recipe
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="recipe-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center relative">
+                        <i class="fas fa-utensils text-white text-4xl"></i>
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            70% Less Oil
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-gray-800 text-lg">Tandoori Paneer Tikka</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">North Indian</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Marinated paneer cubes grilled to perfection with minimal oil.</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i> 35 mins</span>
+                            <span><i class="fas fa-user-friends mr-1"></i> Serves 4</span>
+                            <span><i class="fas fa-star mr-1 text-yellow-400"></i> 4.8</span>
+                        </div>
+                        <button class="w-full mt-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition">
+                            View Recipe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Community Leaderboard -->
+        <div class="mt-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Community Leaderboard</h2>
+                <a href="#" class="text-green-600 font-medium flex items-center">
+                    View Full Ranking <i class="fas fa-chevron-right ml-1 text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-3 text-gray-500 font-medium">Rank</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">User</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">Location</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">Reduction</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">Points</th>
+                                <th class="text-left py-3 text-gray-500 font-medium">Badges</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4">
+                                    <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                                        <span class="text-yellow-800 font-bold">1</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 font-medium">Priya S.</td>
+                                <td class="py-4 text-gray-600">Bengaluru, KA</td>
+                                <td class="py-4 text-green-600 font-medium">24%</td>
+                                <td class="py-4 font-bold text-gray-800">1,250</td>
+                                <td class="py-4">
+                                    <div class="flex space-x-1">
+                                        <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">🥇</span>
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">💪</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4">
+                                    <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                        <span class="text-gray-800 font-bold">2</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 font-medium">Ankit R.</td>
+                                <td class="py-4 text-gray-600">Mysuru, KA</td>
+                                <td class="py-4 text-green-600 font-medium">21%</td>
+                                <td class="py-4 font-bold text-gray-800">1,180</td>
+                                <td class="py-4">
+                                    <div class="flex space-x-1">
+                                        <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full">🥈</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 bg-green-50 hover:bg-green-100">
+                                <td class="py-4">
+                                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-green-800 font-bold">42</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 font-medium">You (Ravi)</td>
+                                <td class="py-4 text-gray-600">Mysuru, KA</td>
+                                <td class="py-4 text-green-600 font-medium">12%</td>
+                                <td class="py-4 font-bold text-gray-800">850</td>
+                                <td class="py-4">
+                                    <div class="flex space-x-1">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">🌱</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">📉</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4">
+                                    <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                        <span class="text-gray-800 font-bold">83</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 font-medium">Sanjay M.</td>
+                                <td class="py-4 text-gray-600">Hubballi, KA</td>
+                                <td class="py-4 text-green-600 font-medium">9%</td>
+                                <td class="py-4 font-bold text-gray-800">720</td>
+                                <td class="py-4">
+                                    <div class="flex space-x-1">
+                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">🌱</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="mt-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Recent Activity</h2>
+            <div class="dashboard-card bg-white rounded-xl shadow-sm p-6">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4 p-3 bg-green-50 rounded-lg">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-trophy text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-800">Completed "Oil-Free Day" Challenge</p>
+                            <p class="text-sm text-gray-600">Today at 2:30 PM • +50 points</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 p-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-utensils text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-800">Tried new recipe: Steamed Dhokla</p>
+                            <p class="text-sm text-gray-600">Yesterday at 7:15 PM • +25 points</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 p-3">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-chart-line text-purple-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-800">Weekly oil consumption reduced by 12%</p>
+                            <p class="text-sm text-gray-600">2 days ago • +30 points</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 p-3">
+                        <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-users text-orange-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-800">Invited 2 friends to join OilAware</p>
+                            <p class="text-sm text-gray-600">3 days ago • +40 points</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                            <i class="fas fa-oil-can text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold">OilAware</span>
+                    </div>
+                    <p class="text-gray-400">National campaign for healthy oil consumption and sustainable eating habits.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="dashboard.html" class="hover:text-white transition">Dashboard</a></li>
+                        <li><a href="tracking.html" class="hover:text-white transition">Tracking</a></li>
+                        <li><a href="#" class="hover:text-white transition">Recipes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Resources</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Research & Studies</a></li>
+                        <li><a href="#" class="hover:text-white transition">Government Initiatives</a></li>
+                        <li><a href="#" class="hover:text-white transition">Farmer Support</a></li>
+                        <li><a href="#" class="hover:text-white transition">Download Materials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i> support@oliaware.gov.in</li>
+                        <li><i class="fas fa-phone mr-2"></i> 1800-123-4567</li>
+                        <li class="flex space-x-4 mt-4">
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 OilAware - National Healthy Oil Consumption Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize oil consumption chart
+        const oilCtx = document.getElementById('oilChart').getContext('2d');
+        const oilChart = new Chart(oilCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                datasets: [{
+                    label: 'Oil Consumption (ml/week)',
+                    data: [650, 580, 520, 480, 420, 380, 350],
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            drawBorder: false
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + 'ml';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Navigation active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'dashboard.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+        
+        // Simulate notification
+        setTimeout(() => {
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-green-600 text-white p-4 rounded-lg shadow-lg max-w-sm fade-in';
+            notification.innerHTML = `
+                <div class="flex items-start">
+                    <i class="fas fa-bell mr-2 mt-1"></i>
+                    <div>
+                        <p class="font-medium">Daily Tip</p>
+                        <p class="text-sm">Try air-frying instead of deep-frying to reduce oil usage by 70-80%!</p>
+                    </div>
+                    <button class="ml-4 text-white hover:text-gray-200" onclick="this.parentElement.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }, 2000);
+    </script>
+</body>
+</html>

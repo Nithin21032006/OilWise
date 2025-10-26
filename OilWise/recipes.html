@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OilWise - Healthy Recipes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #4CAF50 0%, #1E88E5 100%);
+        }
+        .recipe-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link.active {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #4CAF50;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .filter-btn.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .recipe-image {
+            background: linear-gradient(45deg, #4CAF50, #2196F3);
+        }
+        .difficulty-easy { background-color: #4CAF50; }
+        .difficulty-medium { background-color: #FF9800; }
+        .difficulty-hard { background-color: #F44336; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <i class="fas fa-oil-can text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">OilWise</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="tracking.html" class="nav-link">Tracking</a>
+                    <a href="recipes.html" class="nav-link active">Recipes</a>
+                    <a href="challenges.html" class="nav-link">Challenges</a>
+                    <a href="awareness.html" class="nav-link">Awareness</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 text-xs flex items-center justify-center">1</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 font-medium">R</span>
+                        </div>
+                        <span class="text-gray-700">Ravi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Recipes Header -->
+        <div class="mb-8 fade-in">
+            <h1 class="text-3xl font-bold text-gray-800">Healthy Low-Oil Recipes</h1>
+            <p class="text-gray-600 mt-2">Discover delicious recipes that use minimal oil without compromising on taste.</p>
+        </div>
+
+        <!-- AI Recipe Generator -->
+        <div class="mb-8 fade-in">
+            <div class="bg-gradient-to-r from-green-400 to-blue-500 rounded-xl p-6 text-white">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-4 md:mb-0">
+                        <h2 class="text-2xl font-bold mb-2">AI Recipe Generator</h2>
+                        <p class="opacity-90">Get personalized low-oil recipes based on your preferences and ingredients</p>
+                    </div>
+                    <button class="bg-white text-green-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition flex items-center">
+                        <i class="fas fa-robot mr-2"></i> Generate Recipe
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="mb-8 fade-in">
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <!-- Search Bar -->
+                    <div class="flex-1">
+                        <div class="relative">
+                            <input type="text" placeholder="Search recipes..." class="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Cuisine Filter -->
+                    <div class="flex-1">
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            <option value="">All Cuisines</option>
+                            <option value="north-indian">North Indian</option>
+                            <option value="south-indian">South Indian</option>
+                            <option value="maharastrian">Maharastrian</option>
+                            <option value="bengali">Bengali</option>
+                            <option value="punjabi">Punjabi</option>
+                            <option value="international">International</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Oil Level Filter -->
+                    <div class="flex-1">
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            <option value="">All Oil Levels</option>
+                            <option value="zero-oil">Zero Oil</option>
+                            <option value="low-oil">Low Oil (1-2 tsp)</option>
+                            <option value="moderate-oil">Moderate Oil (3-4 tsp)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Quick Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <button class="filter-btn active px-3 py-2 bg-green-100 text-green-700 rounded-lg text-sm font-medium transition">
+                        All Recipes
+                    </button>
+                    <button class="filter-btn px-3 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium transition">
+                        <i class="fas fa-bolt mr-1"></i> Quick (Under 30 min)
+                    </button>
+                    <button class="filter-btn px-3 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium transition">
+                        <i class="fas fa-leaf mr-1"></i> Vegetarian
+                    </button>
+                    <button class="filter-btn px-3 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium transition">
+                        <i class="fas fa-star mr-1"></i> Popular
+                    </button>
+                    <button class="filter-btn px-3 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium transition">
+                        <i class="fas fa-fire mr-1"></i> High Protein
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Recipes -->
+        <div class="mb-12 fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Featured Recipes</h2>
+                <a href="#" class="text-green-600 font-medium flex items-center">
+                    View All <i class="fas fa-chevron-right ml-1 text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Recipe Card 1 -->
+                <div class="recipe-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="recipe-image h-48 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-400 to-blue-500 opacity-90"></div>
+                        <div class="relative z-10 text-center text-white">
+                            <i class="fas fa-utensils text-4xl mb-2"></i>
+                            <h3 class="text-xl font-bold">Steamed Dhokla</h3>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            Zero Oil
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="difficulty-easy text-white text-xs px-2 py-1 rounded-full">Easy</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Gujarati</span>
+                            </div>
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 ml-1 text-sm">4.7</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">A traditional Gujarati snack made from fermented rice and chickpea batter, steamed to perfection.</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <span><i class="fas fa-clock mr-1"></i> 25 mins</span>
+                            <span><i class="fas fa-user-friends mr-1"></i> Serves 4</span>
+                            <span><i class="fas fa-fire mr-1"></i> 180 cal</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition flex items-center justify-center">
+                                <i class="fas fa-book-open mr-2"></i> View Recipe
+                            </button>
+                            <button class="w-10 h-10 border border-gray-300 rounded-lg flex items-center justify-center text-gray-600 hover:bg-gray-50 transition">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recipe Card 2 -->
+                <div class="recipe-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="recipe-image h-48 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-yellow-400 to-orange-500 opacity-90"></div>
+                        <div class="relative z-10 text-center text-white">
+                            <i class="fas fa-utensils text-4xl mb-2"></i>
+                            <h3 class="text-xl font-bold">Low-Oil Masala Dosa</h3>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            60% Less Oil
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="difficulty-medium text-white text-xs px-2 py-1 rounded-full">Medium</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">South Indian</span>
+                            </div>
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 ml-1 text-sm">4.5</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Crispy fermented crepe with spiced potato filling, cooked with minimal oil using non-stick pan.</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <span><i class="fas fa-clock mr-1"></i> 40 mins</span>
+                            <span><i class="fas fa-user-friends mr-1"></i> Serves 3</span>
+                            <span><i class="fas fa-fire mr-1"></i> 220 cal</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition flex items-center justify-center">
+                                <i class="fas fa-book-open mr-2"></i> View Recipe
+                            </button>
+                            <button class="w-10 h-10 border border-gray-300 rounded-lg flex items-center justify-center text-gray-600 hover:bg-gray-50 transition">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recipe Card 3 -->
+                <div class="recipe-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="recipe-image h-48 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-400 to-pink-500 opacity-90"></div>
+                        <div class="relative z-10 text-center text-white">
+                            <i class="fas fa-utensils text-4xl mb-2"></i>
+                            <h3 class="text-xl font-bold">Tandoori Paneer Tikka</h3>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            70% Less Oil
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="difficulty-easy text-white text-xs px-2 py-1 rounded-full">Easy</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">North Indian</span>
+                            </div>
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 ml-1 text-sm">4.8</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Marinated paneer cubes grilled to perfection with minimal oil, served with mint chutney.</p>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <span><i class="fas fa-clock mr-1"></i> 35 mins</span>
+                            <span><i class="fas fa-user-friends mr-1"></i> Serves 4</span>
+                            <span><i class="fas fa-fire mr-1"></i> 280 cal</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition flex items-center justify-center">
+                                <i class="fas fa-book-open mr-2"></i> View Recipe
+                            </button>
+                            <button class="w-10 h-10 border border-gray-300 rounded-lg flex items-center justify-center text-gray-600 hover:bg-gray-50 transition">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recipe Categories -->
+        <div class="mb-12 fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Browse by Category</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition cursor-pointer">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-egg text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-1">Breakfast</h3>
+                    <p class="text-gray-600 text-sm">23 recipes</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition cursor-pointer">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-utensils text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-1">Lunch</h3>
+                    <p class="text-gray-600 text-sm">45 recipes</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition cursor-pointer">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-moon text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-1">Dinner</h3>
+                    <p class="text-gray-600 text-sm">38 recipes</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition cursor-pointer">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-cookie text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-1">Snacks</h3>
+                    <p class="text-gray-600 text-sm">31 recipes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- More Recipes Grid -->
+        <div class="mb-12 fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">More Healthy Recipes</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Recipe 4 -->
+                <div class="recipe-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-gradient-to-r from-green-300 to-blue-400 flex items-center justify-center relative">
+                        <i class="fas fa-utensils text-white text-3xl"></i>
+                        <div class="absolute top-3 right-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            Zero Oil
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800 mb-2">Moong Dal Cheela</h3>
+                        <p class="text-gray-600 text-sm mb-3">Protein-packed lentil pancakes cooked without oil.</p>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i> 20 mins</span>
+                            <span><i class="fas fa-fire mr-1"></i> 150 cal</span>
+                            <span class="difficulty-easy text-white px-2 py-1 rounded-full">Easy</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recipe 5 -->
+                <div class="recipe-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-gradient-to-r from-yellow-300 to-red-400 flex items-center justify-center relative">
+                        <i class="fas fa-utensils text-white text-3xl"></i>
+                        <div class="absolute top-3 right-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            80% Less Oil
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800 mb-2">Air Fryer Samosa</h3>
+                        <p class="text-gray-600 text-sm mb-3">Crispy samosas with spiced potato filling, air-fried.</p>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i> 45 mins</span>
+                            <span><i class="fas fa-fire mr-1"></i> 180 cal</span>
+                            <span class="difficulty-medium text-white px-2 py-1 rounded-full">Medium</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recipe 6 -->
+                <div class="recipe-card bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-gradient-to-r from-purple-300 to-pink-400 flex items-center justify-center relative">
+                        <i class="fas fa-utensils text-white text-3xl"></i>
+                        <div class="absolute top-3 right-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            Zero Oil
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800 mb-2">Vegetable Pulao</h3>
+                        <p class="text-gray-600 text-sm mb-3">Flavorful rice dish with mixed vegetables, steamed.</p>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i> 35 mins</span>
+                            <span><i class="fas fa-fire mr-1"></i> 210 cal</span>
+                            <span class="difficulty-easy text-white px-2 py-1 rounded-full">Easy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cooking Tips Section -->
+        <div class="fade-in">
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Low-Oil Cooking Tips</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-green-50 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-blender text-green-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-800">Use Non-Stick Cookware</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Quality non-stick pans require up to 80% less oil for cooking.</p>
+                    </div>
+                    
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-wind text-blue-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-800">Try Air Frying</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Air fryers can reduce oil usage by 70-80% for crispy foods.</p>
+                    </div>
+                    
+                    <div class="bg-purple-50 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-temperature-high text-purple-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-800">Steam Instead of Fry</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Steaming preserves nutrients and eliminates oil completely.</p>
+                    </div>
+                    
+                    <div class="bg-orange-50 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-spray-can text-orange-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-800">Oil Spray Bottles</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Use spray bottles to evenly distribute minimal oil.</p>
+                    </div>
+                    
+                    <div class="bg-red-50 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-lemon text-red-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-800">Use Citrus & Herbs</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Lemon juice and herbs add flavor without needing oil.</p>
+                    </div>
+                    
+                    <div class="bg-indigo-50 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-water text-indigo-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-800">Water Sautéing</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Use water or vegetable broth instead of oil for sautéing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Meal Plan -->
+        <div class="mt-12 fade-in">
+            <div class="bg-gradient-to-r from-green-500 to-blue-600 rounded-xl p-6 text-white">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-4 md:mb-0 text-center md:text-left">
+                        <h2 class="text-2xl font-bold mb-2">Weekly Low-Oil Meal Plan</h2>
+                        <p class="opacity-90">Get a personalized 7-day meal plan with shopping list</p>
+                    </div>
+                    <button class="bg-white text-green-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition flex items-center">
+                        <i class="fas fa-calendar-alt mr-2"></i> Generate Meal Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                            <i class="fas fa-oil-can text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold">OilAware</span>
+                    </div>
+                    <p class="text-gray-400">National campaign for healthy oil consumption and sustainable eating habits.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="dashboard.html" class="hover:text-white transition">Dashboard</a></li>
+                        <li><a href="tracking.html" class="hover:text-white transition">Tracking</a></li>
+                        <li><a href="recipes.html" class="hover:text-white transition">Recipes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Resources</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Research & Studies</a></li>
+                        <li><a href="#" class="hover:text-white transition">Government Initiatives</a></li>
+                        <li><a href="#" class="hover:text-white transition">Farmer Support</a></li>
+                        <li><a href="#" class="hover:text-white transition">Download Materials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i> support@oliaware.gov.in</li>
+                        <li><i class="fas fa-phone mr-2"></i> 1800-123-4567</li>
+                        <li class="flex space-x-4 mt-4">
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 OilAware - National Healthy Oil Consumption Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'recipes.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+        
+        // Filter button functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-green-100', 'text-green-700');
+                    b.classList.add('bg-gray-100', 'text-gray-700');
+                });
+                this.classList.remove('bg-gray-100', 'text-gray-700');
+                this.classList.add('active', 'bg-green-100', 'text-green-700');
+            });
+        });
+        
+        // Favorite button functionality
+        document.querySelectorAll('.fa-heart').forEach(heart => {
+            heart.addEventListener('click', function() {
+                if (this.classList.contains('far')) {
+                    this.classList.remove('far');
+                    this.classList.add('fas', 'text-red-500');
+                } else {
+                    this.classList.remove('fas', 'text-red-500');
+                    this.classList.add('far');
+                }
+            });
+        });
+        
+        // View Recipe button functionality
+        document.querySelectorAll('button:contains("View Recipe")').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Get recipe title from the card
+                const recipeTitle = this.closest('.recipe-card').querySelector('h3').textContent;
+                alert(`Opening recipe: ${recipeTitle}\n\nIn a real application, this would open a detailed recipe page with ingredients, instructions, and nutritional information.`);
+            });
+        });
+        
+        // AI Recipe Generator
+        document.querySelector('button:contains("Generate Recipe")').addEventListener('click', function() {
+            const ingredients = ['chicken', 'vegetables', 'lentils', 'rice', 'wheat flour'][Math.floor(Math.random() * 5)];
+            const cuisine = ['Indian', 'Italian', 'Chinese', 'Mexican'][Math.floor(Math.random() * 4)];
+            
+            alert(`🤖 AI Recipe Generator\n\nGenerating a personalized low-oil recipe based on:\n• Available ingredients: ${ingredients}\n• Preferred cuisine: ${cuisine}\n• Low-oil cooking methods\n\nYour recipe will be ready in a few seconds!`);
+        });
+        
+        // Meal Plan Generator
+        document.querySelector('button:contains("Generate Meal Plan")').addEventListener('click', function() {
+            alert(`📅 Weekly Meal Plan Generator\n\nCreating your personalized 7-day low-oil meal plan including:\n• Breakfast, Lunch, Dinner recipes\n• Shopping list\n• Nutritional information\n• Cooking instructions\n\nYour meal plan will be generated shortly!`);
+        });
+        
+        // Category cards click
+        document.querySelectorAll('.bg-white.rounded-xl.shadow-sm.p-6').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.querySelector('h3').textContent;
+                alert(`Showing all ${category} recipes\n\nIn a real application, this would filter and show all recipes in the ${category} category.`);
+            });
+        });
+        
+        // Simulate notification
+        setTimeout(() => {
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-green-600 text-white p-4 rounded-lg shadow-lg max-w-sm fade-in';
+            notification.innerHTML = `
+                <div class="flex items-start">
+                    <i class="fas fa-utensils mr-2 mt-1"></i>
+                    <div>
+                        <p class="font-medium">New Recipe Alert!</p>
+                        <p class="text-sm">"Zero-Oil Sprouts Salad" added to your favorites</p>
+                    </div>
+                    <button class="ml-4 text-white hover:text-gray-200" onclick="this.parentElement.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }, 3000);
+    </script>
+</body>
+</html>
